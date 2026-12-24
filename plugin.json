@@ -1,0 +1,7 @@
+{
+  "name": "eldad.latex",
+  "version": "0.1.0",
+  "title": "Inline LaTeX",
+  "description": "Project-specific inline math and VS Code snippets in chat drafts.",
+  "requires": ["pi.transcript", "pi.coding"]
+}
