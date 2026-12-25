@@ -2,7 +2,7 @@
 
 Write LaTeX in the chat composer and preview it **before you send**. Move the cursor outside a formula to see it rendered, or click the formula to edit its source. The message you send contains the original LaTeX, not an image or HTML.
 
-This is a **Pi Roam plugin** (`eldad.latex`), not a Pi CLI extension. It runs in coding projects and leaves chats outside projects unchanged.
+This is a **Pi Roam plugin** (`eldad.latex`), not a Pi CLI extension. It runs in every chat: inside a project its switches are kept for the whole project, and in a session made outside a project (at Global, or any other place) they are kept for the place the session was made in.
 
 ## Install
 
@@ -18,7 +18,7 @@ Or use the Pi Roam CLI:
 pi-roam plugin install git:github.com/Eldadkro/pi-roam-latex-typer
 ```
 
-Open a coding project and look for **∑** and **Snippets** beside the chat input. Rendering and expansion start enabled unless you previously switched them off in that project.
+Open a chat and look for **∑** and **Snippets** beside the chat input. Rendering and expansion start enabled unless you previously switched them off in that project (or, outside a project, in that place).
 
 ### Install from source
 

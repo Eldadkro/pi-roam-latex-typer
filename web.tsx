@@ -1,4 +1,3 @@
-import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { defineFacet } from "@earendil-works/pi-roam/v1";
 import { useWorkspace } from "@earendil-works/pi-roam/v1/web";
 import {
@@ -15,18 +14,16 @@ function Toggle({ where }: ComposerButtonProps) {
   const workspace = useWorkspace(where.session, info);
   const parent =
     workspace.kind === "ready" ? workspace.held.data.info?.parent : null;
-  const place = where.session ? (parent ?? undefined) : where.workspace;
+  // A project's switches hold for all its sessions. A session made outside a
+  // project (at Global, or in any other place) keeps them at the place it was
+  // made in, the same place the start composer there writes.
+  const place = where.session ? parent : where.workspace;
   const held = useWorkspace(place, info);
-  if (
-    !place ||
-    held.kind !== "ready" ||
-    held.held.data.info?.kind !== Project.name
-  )
-    return null;
-  return <Switch key={place} project={place} />;
+  if (!place || held.kind !== "ready") return null;
+  return <Switch key={place} place={place} />;
 }
-function Switch({ project }: { project: string }) {
-  const key = "eldad.latex:" + project;
+function Switch({ place }: { place: string }) {
+  const key = "eldad.latex:" + place;
   const ref = useRef<HTMLButtonElement>(null);
   const [{ render, snippets }, set] = useState(() => modes(key));
   const active = render || snippets;
@@ -43,7 +40,7 @@ function Switch({ project }: { project: string }) {
         aria-pressed={render === snippets ? active : "mixed"}
         aria-keyshortcuts="Control+Shift+L"
         aria-label="Inline LaTeX"
-        title={`Toggle both for this project (Ctrl+Shift+L) · Rendering ${render ? "on" : "off"} (Ctrl+Shift+M) · Snippets ${snippets ? "on" : "off"} (Ctrl+Shift+S)`}
+        title={`Toggle both here (Ctrl+Shift+L) · Rendering ${render ? "on" : "off"} (Ctrl+Shift+M) · Snippets ${snippets ? "on" : "off"} (Ctrl+Shift+S)`}
         style={{
           font: "18px serif",
           color: "inherit",
